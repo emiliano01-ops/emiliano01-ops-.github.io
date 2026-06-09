@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integrales Directas</title>
+
+<style>
+body{
+    font-family:Arial;
+    background:#0f172a;
+    color:white;
+    padding:20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    background:#1e293b;
+    padding:25px;
+    border-radius:15px;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    margin-top:10px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+}
+
+.paso{
+    background:white;
+    color:black;
+    margin-top:15px;
+    padding:15px;
+    border-radius:10px;
+}
+
+.resultado{
+    margin-top:20px;
+    background:#22c55e;
+    padding:20px;
+    border-radius:10px;
+    font-size:22px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📘 Integrales Directas</h1>
+
+<input id="funcion"
+placeholder="Ejemplo: 8x^3+3x^2-6x+10"
+value="8x^3+3x^2-6x+10">
+
+<button onclick="resolver()">Calcular Integral</button>
+
+<div id="pasos"></div>
+<div id="resultado"></div>
+
+</div>
+
+<script>
+
+function resolver(){
+
+let f = document.getElementById("funcion").value.replace(/\s/g,"");
+
+let terminos = f.match(/[+-]?[^+-]+/g);
+
+let pasos = `
+<div class="paso">
+<b>REGLA DE LA POTENCIA (INTEGRAL)</b><br><br>
+
+∫ axⁿ dx = a·x^(n+1)/(n+1) + C
+</div>
+`;
+
+let resultado = [];
+
+for(let t of terminos){
+
+if(t.includes("x")){
+
+let coef = 1;
+let exp = 1;
+
+let partes = t.split("x");
+
+if(partes[0]==="" || partes[0]==="+") coef = 1;
+else if(partes[0]==="-") coef = -1;
+else coef = parseFloat(partes[0]);
+
+if(t.includes("^")){
+exp = parseInt(t.split("^")[1]);
+}
+
+let nuevoExp = exp + 1;
+let nuevoCoef = coef / nuevoExp;
+
+let r = "";
+
+if(nuevoExp === 1){
+r = `${nuevoCoef}x`;
+}
+else{
+r = `${nuevoCoef}x^${nuevoExp}`;
+}
+
+pasos += `
+<div class="paso">
+
+<b>Término:</b> ${t}<br><br>
+
+Coeficiente = ${coef}<br>
+Exponente = ${exp}<br><br>
+
+Aplicamos regla:<br>
+a·x^(n+1)/(n+1)<br><br>
+
+(${coef})x^(${exp}+1)/(${exp}+1)<br><br>
+
+Resultado:<br>
+<b>${r}</b>
+
+</div>
+`;
+
+resultado.push(r);
+
+}else{
+
+pasos += `
+<div class="paso">
+
+<b>Término:</b> ${t}<br><br>
+
+Es constante:<br>
+∫ c dx = cx<br><br>
+
+Resultado:<br>
+<b>${t}x</b>
+
+</div>
+`;
+
+resultado.push(`${t}x`);
+}
+
+}
+
+document.getElementById("pasos").innerHTML = pasos;
+
+document.getElementById("resultado").innerHTML =
+`
+<div class="resultado">
+∫ f(x) dx = ${resultado.join(" + ")} + C
+</div>
+`;
+
+}
+
+resolver();
+
+</script>
+
+</body>
+</html>
